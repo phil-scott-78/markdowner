@@ -11,7 +11,6 @@
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>markdowner</ToolCommandName>
     <PackageId>markdowner</PackageId>
-    <Version>1.0.0</Version>
     <Authors>phil-scott-78</Authors>
     <Description>A live-reloading markdown preview server with Tailwind CSS styling</Description>
     <PackageProjectUrl>https://github.com/phil-scott-78/markdowner</PackageProjectUrl>
@@ -27,8 +26,11 @@
 
   <ItemGroup>
     <PackageReference Include="Markdig" Version="0.44.0" />
+    <PackageReference Include="MinVer" Version="7.0.0" PrivateAssets="All" />
     <PackageReference Include="MonorailCss" Version="0.0.5-alpha.0.51" />
     <PackageReference Include="Spectre.Console.Cli" Version="0.49.1" />
+    <PackageReference Include="TextMateSharp" Version="1.0.70" />
+    <PackageReference Include="TextMateSharp.Grammars" Version="1.0.69" />
     <PackageReference Include="Westwind.AspnetCore.LiveReload" Version="0.5.2" />
   </ItemGroup>
 

@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using Markdig;
+using Markdowner.SyntaxHighlighting;
 using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Hosting.Server.Features;
 using Microsoft.Extensions.FileProviders;
@@ -50,8 +51,11 @@ public sealed class PreviewCommand : AsyncCommand<PreviewSettings>
             FileProvider = new PhysicalFileProvider(markdownDirectory)
         });
 
+        var highlighter = new TextMateHighlighter();
+
         var pipeline = new MarkdownPipelineBuilder()
             .UseAdvancedExtensions()
+            .UseSyntaxHighlighting(highlighter)
             .Build();
 
         app.MapGet("/", async () =>
@@ -128,10 +132,6 @@ public sealed class PreviewCommand : AsyncCommand<PreviewSettings>
         var maxWidthClass = BreakpointToMaxWidth[settings.Breakpoint];
         var color = settings.ColorScheme;
 
-        return $"{fontClass} {maxWidthClass} mx-auto py-8 px-4 " +
-               $"prose-headings:text-{color}-900 prose-p:text-{color}-700 " +
-               $"prose-a:text-blue-600 prose-code:bg-{color}-100 prose-code:px-1 " +
-               $"prose-code:py-0.5 prose-code:rounded prose-pre:bg-{color}-900 " +
-               $"prose-pre:text-{color}-100";
+        return $"{fontClass} {maxWidthClass} mx-auto py-8 px-4 prose-pre:leading-none prose-{color}";
     }
 }
